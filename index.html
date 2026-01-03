@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Warning</title>
+<style>
+html,body{
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+background:black;
+overflow:hidden;
+font-family:monospace;
+}
+#msg{
+position:absolute;
+top:40%;
+width:100%;
+text-align:center;
+color:red;
+font-size:36px;
+font-weight:bold;
+animation:blink 1s infinite;
+z-index:2;
+}
+@keyframes blink{50%{opacity:0}}
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:1;
+}
+</style>
+</head>
+<body>
+
+<div id="msg">
+⚠ YOUR PHONE HAS BEEN HACKED ⚠<br>
+Accessing data...
+</div>
+
+<canvas id="c"></canvas>
+
+<script>
+var c=document.getElementById("c"),
+ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+var chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+chars=chars.split("");
+var font=14,
+cols=c.width/font,
+drops=[];
+for(var x=0;x<cols;x++)drops[x]=1;
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle="#0F0";
+ctx.font=font+"px monospace";
+for(var i=0;i<drops.length;i++){
+var text=chars[Math.floor(Math.random()*chars.length)];
+ctx.fillText(text,i*font,drops[i]*font);
+if(drops[i]*font>c.height&&Math.random()>0.95)drops[i]=0;
+drops[i]++;
+}}
+setInterval(draw,33);
+</script>
+
+</body>
+  </html>
